@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 class Student {
   const Student({
     required this.name,
@@ -27,7 +29,20 @@ class FakeApi {
   final bool empty;
   int calls = 0;
 
+  // static, so the count survives closing the screen
+  static int _saveCalls = 0;
+
   Future<List<Student>> fetchStudents() async {
-    throw UnimplementedError();
+    calls++;
+    debugPrint('fetchStudents #$calls');
+    await Future<void>.delayed(const Duration(seconds: 2));
+    if (calls % 3 == 0) throw NoConnectionException();
+    return empty ? const [] : _seed;
+  }
+
+  Future<void> save(int value) async {
+    _saveCalls++;
+    await Future<void>.delayed(const Duration(seconds: 1));
+    if (_saveCalls % 2 == 0) throw StateError('server rejected $value');
   }
 }
