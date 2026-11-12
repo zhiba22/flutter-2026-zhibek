@@ -22,3 +22,9 @@ shows "setState() called after dispose()" and keeps printing tick 6, tick 5 ...
 down to 0 with nobody on screen. That is the leak.
 Version A (StreamBuilder): no cancel anywhere in my code, Back at 7 and the
 console stops. StreamBuilder cancelled the subscription for me.
+
+
+## Level 5: errors that do not vanish
+The AI version (onPressed: () { _api.save(n); Navigator.pop(context); }):
+the second tap pops the screen as if it worked, and the console says
+Unhandled Exception: Bad state: server rejected 6. The user saw a success.

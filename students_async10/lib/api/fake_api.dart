@@ -1,11 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 class Student {
-  const Student({
-    required this.name,
-    required this.group,
-    this.gpa,
-  });
+  const Student({required this.name, required this.group, this.gpa});
 
   final String name;
   final String group;

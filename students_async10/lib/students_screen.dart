@@ -18,6 +18,7 @@ class StudentsScreen extends StatefulWidget {
 class _StudentsScreenState extends State<StudentsScreen> {
   List<Student>? _students;
   Object? _error;
+  bool _saving = false;
   final _api = FakeApi();
 
   @override
@@ -38,6 +39,22 @@ class _StudentsScreenState extends State<StudentsScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _error = e);
+    }
+  }
+
+  Future<void> _save(int count) async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await _api.save(count);
+      if (!mounted) return;
+      Navigator.of(context).pop();
+    } on StateError catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -65,6 +82,18 @@ class _StudentsScreenState extends State<StudentsScreen> {
         ],
       ),
       body: body,
+      floatingActionButton: students == null
+          ? null
+          : FloatingActionButton(
+              onPressed: _saving ? null : () => _save(students.length),
+              child: _saving
+                  ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.save),
+            ),
     );
   }
 }

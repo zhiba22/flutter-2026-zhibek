@@ -8,9 +8,8 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   Future<void> _open(BuildContext context, Widget screen) {
-    return Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => screen),
-    );
+    return Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => screen));
   }
 
   @override
