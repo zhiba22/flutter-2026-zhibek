@@ -14,3 +14,11 @@ The app keeps running as if nothing happened.
 ## Level 2: the guard
 Without `if (!mounted) return;` and Back within two seconds, the console shows:
 setState() called after dispose(): _StudentsScreenState#df723(lifecycle state: defunct, not mounted)
+
+
+## Level 4: countdown observations
+Without _sub.cancel() (version B): after Back at 7, one second later the console
+shows "setState() called after dispose()" and keeps printing tick 6, tick 5 ...
+down to 0 with nobody on screen. That is the leak.
+Version A (StreamBuilder): no cancel anywhere in my code, Back at 7 and the
+console stops. StreamBuilder cancelled the subscription for me.
