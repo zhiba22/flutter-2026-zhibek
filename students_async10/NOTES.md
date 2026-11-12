@@ -9,3 +9,8 @@ came later as events.
 Third call of fetchStudents() in a row:
 Unhandled Exception: Instance of 'NoConnectionException'
 The app keeps running as if nothing happened.
+
+
+## Level 2: the guard
+Without `if (!mounted) return;` and Back within two seconds, the console shows:
+setState() called after dispose(): _StudentsScreenState#df723(lifecycle state: defunct, not mounted)
