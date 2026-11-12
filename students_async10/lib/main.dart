@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'students_screen.dart';
+import 'home_screen.dart';
 
 void main() => runApp(const MyApp());
 
@@ -9,6 +9,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(home: StudentsScreen());
+    return const MaterialApp(home: HomeScreen());
   }
 }
