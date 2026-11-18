@@ -54,3 +54,11 @@ Absent or null: every field is present for all 10 users. I treat only
 GET /users/999: status 404 Not Found, body is an empty object `{}`.
 POST /users with a JSON body: status 201 Created. The server returns what I
 sent plus a new `"id": 11`. It does not really save anything.
+
+
+## Level 5: two kinds of "no network"
+Airplane mode (or Offline in DevTools): the Offline view appeared in about 1 s,
+because the OS knows there is no route and SocketException is immediate.
+Wi-Fi that leads nowhere (hotspot without internet / unroutable host): the same
+Offline view appeared after about 10 s, because packets leave and never return
+and only the 10-second timeout stops the wait.

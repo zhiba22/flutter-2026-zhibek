@@ -26,4 +26,10 @@ class UsersModel extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  Future<void> create(User draft) async {
+    final created = await _repo.create(draft);
+    items = [created, ...items];
+    notifyListeners();
+  }
 }

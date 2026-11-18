@@ -20,10 +20,7 @@ class UserDetailScreen extends StatelessWidget {
             title: Text(user.username),
             subtitle: const Text('Username'),
           ),
-          ListTile(
-            leading: const Icon(Icons.email),
-            title: Text(user.email),
-          ),
+          ListTile(leading: const Icon(Icons.email), title: Text(user.email)),
           ListTile(
             leading: const Icon(Icons.phone),
             title: Text(user.phone),

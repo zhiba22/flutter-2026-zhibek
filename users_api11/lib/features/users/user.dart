@@ -40,12 +40,12 @@ class Address {
   final Geo geo;
 
   Map<String, dynamic> toJson() => {
-        'street': street,
-        'suite': suite,
-        'city': city,
-        'zipcode': zipcode,
-        'geo': geo.toJson(),
-      };
+    'street': street,
+    'suite': suite,
+    'city': city,
+    'zipcode': zipcode,
+    'geo': geo.toJson(),
+  };
 }
 
 class User {
@@ -65,17 +65,17 @@ class User {
     required this.name,
     required this.username,
     required this.email,
-  })  : id = 0,
-        phone = '',
-        website = null,
-        address = const Address(
-          street: '',
-          suite: '',
-          city: '',
-          zipcode: '',
-          geo: Geo(lat: 0, lng: 0),
-        ),
-        company = (name: '', catchPhrase: '');
+  }) : id = 0,
+       phone = '',
+       website = null,
+       address = const Address(
+         street: '',
+         suite: '',
+         city: '',
+         zipcode: '',
+         geo: Geo(lat: 0, lng: 0),
+       ),
+       company = (name: '', catchPhrase: '');
 
   factory User.fromJson(Map<String, dynamic> json) {
     final company = json['company'] as Map<String, dynamic>;
@@ -106,18 +106,15 @@ class User {
   String get phoneDigits => phone.replaceAll(RegExp(r'[^0-9+]'), '');
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'username': username,
-        'email': email,
-        'address': address.toJson(),
-        'phone': phone,
-        'website': website,
-        'company': {
-          'name': company.name,
-          'catchPhrase': company.catchPhrase,
-        },
-      };
+    'id': id,
+    'name': name,
+    'username': username,
+    'email': email,
+    'address': address.toJson(),
+    'phone': phone,
+    'website': website,
+    'company': {'name': company.name, 'catchPhrase': company.catchPhrase},
+  };
 
   @override
   bool operator ==(Object other) => other is User && other.id == id;

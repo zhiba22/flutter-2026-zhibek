@@ -25,9 +25,7 @@ class UserList extends StatelessWidget {
             title: Text(u.name),
             subtitle: Text('${u.email}\n${u.address.city}'),
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => UserDetailScreen(u),
-              ),
+              MaterialPageRoute<void>(builder: (_) => UserDetailScreen(u)),
             ),
           );
         },
