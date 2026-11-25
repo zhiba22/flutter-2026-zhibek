@@ -60,7 +60,6 @@ class User {
     required this.company,
   });
 
-  // A user that is not on the server yet: the form fills three fields.
   const User.draft({
     required this.name,
     required this.username,
