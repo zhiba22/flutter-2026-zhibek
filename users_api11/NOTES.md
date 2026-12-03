@@ -128,3 +128,24 @@ rebuild scope (its own build and context, so a change rebuilds only it); a metho
 build and does neither.
 A widget class also shows up by name in DevTools (the widget tree and "Track widget rebuilds") and can be
 tested on its own with pumpWidget; a private method can be none of these.
+
+## Level 5: reading the trace
+```text
+DartError: TypeError: -37.3159: type 'double' is not a subtype of type 'String'
+package:users_api11/features/users/user.dart 6:37          fromJson
+package:users_api11/features/users/user.dart 32:16         fromJson
+package:users_api11/features/users/user.dart 88:24         fromJson
+package:users_api11/planted_bug_repo.dart 38:39            <fn>
+package:users_api11/planted_bug_repo.dart 37:14            <fn>
+package:users_api11/planted_bug_repo.dart 34:23            getAll
+package:users_api11/features/users/users_model.dart 22:34  <fn>
+```
+1. The message: `type 'double' is not a subtype of type 'String'`, the value -37.3159.
+2. My first frame: `user.dart 6:37` (Geo.fromJson), line 6, column 37.
+3. The path: Geo.fromJson ← Address.fromJson (32:16) ← User.fromJson (88:24) ← the repository getAll ← UsersModel.load (22:34).
+The data that went in: the field `address.geo.lat` of user id 1 was the number -37.3159 instead of the string "-37.3159".
+
+Why #0 was the right place to throw and the wrong place to fix: Geo.fromJson is the first line that sees
+the bad data, so throwing there tells the truth. Fixing it there (accepting numbers or swallowing the
+error) would hide that the server broke its contract. The fix belongs at the boundary, in the repository,
+which turns the throw into BadResponseException, so the screen shows a message instead of crashing.
