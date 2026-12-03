@@ -5,7 +5,7 @@ import '../../core/api/api_exception.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
-import 'user_list.dart';
+import 'widgets/user_list.dart';
 import 'users_model.dart';
 import 'widgets/offline_banner.dart';
 

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'user.dart';
-import 'users_model.dart';
-import 'widgets/user_tile.dart';
+import '../user.dart';
+import '../users_model.dart';
+import 'user_tile.dart';
 
 class UserList extends StatelessWidget {
   const UserList(this.users, {super.key});
