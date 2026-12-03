@@ -8,9 +8,8 @@ class NewUserButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FloatingActionButton(
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const NewUserScreen()),
-      ),
+      onPressed: () => Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const NewUserScreen())),
       child: const Icon(Icons.person_add),
     );
   }

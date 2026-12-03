@@ -13,7 +13,7 @@ class SettingsModel extends ChangeNotifier {
 
   Future<void> setDark(bool v) async {
     _dark = v;
-    notifyListeners(); 
+    notifyListeners();
     await _prefs.setBool('darkMode', v);
   }
 

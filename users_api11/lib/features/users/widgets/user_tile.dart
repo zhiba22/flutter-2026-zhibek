@@ -14,9 +14,9 @@ class UserTile extends StatelessWidget {
       isThreeLine: true,
       title: Text(user.name),
       subtitle: Text('${user.email}\n${user.address.city}'),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => UserDetailScreen(user)),
-      ),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => UserDetailScreen(user))),
     );
   }
 }

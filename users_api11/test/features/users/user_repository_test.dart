@@ -47,10 +47,7 @@ void main() {
         }),
       );
 
-      await expectLater(
-        repo.getById(1),
-        throwsA(isA<NoConnectionException>()),
-      );
+      await expectLater(repo.getById(1), throwsA(isA<NoConnectionException>()));
     });
   });
 }

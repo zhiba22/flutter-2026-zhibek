@@ -7,11 +7,7 @@ import 'offline_view.dart';
 import 'server_error.dart';
 
 class UsersErrorView extends StatelessWidget {
-  const UsersErrorView({
-    super.key,
-    required this.error,
-    required this.onRetry,
-  });
+  const UsersErrorView({super.key, required this.error, required this.onRetry});
 
   final ApiException error;
   final VoidCallback onRetry;
