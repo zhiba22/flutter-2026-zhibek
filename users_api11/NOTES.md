@@ -121,3 +121,10 @@ with https:// the browser opened.
 In the old design UsersModel built its own repository inside (`final _repo = HttpUserRepository(ApiClient())`).
 The first line of the test I cannot write is the arrange step: there is nothing to pass in, so I have no way
 to give the model a repository that fails. The model reaches the real network by itself.
+
+## Level 4: why a widget class and not a _buildHeader() method
+A widget class can be const (Flutter then skips rebuilding it when its parent rebuilds) and has its own
+rebuild scope (its own build and context, so a change rebuilds only it); a method is part of the parent's
+build and does neither.
+A widget class also shows up by name in DevTools (the widget tree and "Track widget rebuilds") and can be
+tested on its own with pumpWidget; a private method can be none of these.
