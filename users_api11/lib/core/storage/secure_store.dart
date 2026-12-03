@@ -12,9 +12,7 @@ class SecureStore {
     try {
       return await _storage.read(key: _key);
     } on PlatformException {
-      // Keystore keys can be lost (for example the lock screen was removed):
-      // treat it as "signed out", not as a crash.
-      return null;
+      return null; //signed out, crash emes
     }
   }
 

@@ -20,7 +20,6 @@ class ApiClient {
   final http.Client _client;
   final String host;
 
-  // The header is built here: the repository never sees the token.
   Future<Map<String, String>> _headers() async => {
     'Accept': 'application/json',
     if (await _store.readToken() case final t?) 'Authorization': 'Bearer $t',

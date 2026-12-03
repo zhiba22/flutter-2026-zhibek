@@ -13,7 +13,7 @@ class SettingsModel extends ChangeNotifier {
 
   Future<void> setDark(bool v) async {
     _dark = v;
-    notifyListeners(); // the screen must not wait for the disk
+    notifyListeners(); 
     await _prefs.setBool('darkMode', v);
   }
 

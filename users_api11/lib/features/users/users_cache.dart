@@ -16,7 +16,6 @@ class UsersCache {
     await file.writeAsString(jsonEncode([for (final u in users) u.toJson()]));
   }
 
-  // null means "nothing saved yet", not "an empty list".
   Future<List<User>?> load() async {
     final file = await _file();
     if (!await file.exists()) return null;

@@ -14,7 +14,6 @@ class AuthModel extends ChangeNotifier {
 
   bool get signedIn => _signedIn;
 
-  // The fake: any password of 8+ characters works.
   Future<void> login(String email, String password) async {
     await Future<void>.delayed(const Duration(seconds: 1));
     if (password.length < 8) throw const LoginFailed();

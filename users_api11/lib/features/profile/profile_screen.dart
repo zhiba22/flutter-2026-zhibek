@@ -43,7 +43,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _takePhoto() async {
-    // Ask at the moment of the tap, never in initState.
     final status = await Permission.camera.request();
     if (!mounted) return;
     switch (status) {
@@ -75,7 +74,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final saved = await File(picked.path)
         .copy('${dir.path}${Platform.pathSeparator}avatar.jpg');
     await _prefs.setString('avatarPath', saved.path);
-    await FileImage(saved).evict(); // same path, so drop the old picture
+    await FileImage(saved).evict(); // dropaet the old picture
     if (!mounted) return;
     setState(() => _avatarPath = saved.path);
   }
