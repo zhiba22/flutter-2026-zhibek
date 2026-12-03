@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/api/api_exception.dart';
 import '../settings/settings_model.dart';
-import '../settings/settings_screen.dart';
-import 'new_user_screen.dart';
-import 'widgets/user_list.dart';
 import 'users_model.dart';
-import 'widgets/offline_banner.dart';
-
-import 'widgets/access_error.dart';
-import 'widgets/generic_error.dart';
+import 'widgets/empty_users_view.dart';
 import 'widgets/loading_view.dart';
-import 'widgets/offline_view.dart';
-import 'widgets/server_error.dart';
+import 'widgets/new_user_button.dart';
+import 'widgets/offline_banner.dart';
+import 'widgets/user_list.dart';
+import 'widgets/users_app_bar.dart';
+import 'widgets/users_error_view.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -29,43 +25,27 @@ class UsersScreen extends StatelessWidget {
               if (u.address.city == city) u,
           ];
 
+    final error = m.error;
     final Widget body;
     if (m.loading) {
       body = const LoadingView();
+    } else if (error != null) {
+      body = UsersErrorView(error: error, onRetry: m.load);
+    } else if (shown.isEmpty) {
+      body = EmptyUsersView(filtered: city != null);
     } else {
-      body = switch (m.error) {
-        null => Column(
-          children: [
-            if (m.fromCache) OfflineBanner(onRetry: m.load),
-            Expanded(child: UserList(shown)),
-          ],
-        ),
-        NoConnectionException() => OfflineView(onRetry: m.load),
-        NotFoundException() || UnauthorizedException() => const AccessError(),
-        ServerException(:final status) => ServerError(status, onRetry: m.load),
-        BadResponseException() => const GenericError(),
-      };
+      body = Column(
+        children: [
+          if (m.fromCache) OfflineBanner(onRetry: m.load),
+          Expanded(child: UserList(shown)),
+        ],
+      );
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Users'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.settings),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-            ),
-          ),
-        ],
-      ),
+      appBar: const UsersAppBar(),
       body: body,
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => const NewUserScreen())),
-        child: const Icon(Icons.person_add),
-      ),
+      floatingActionButton: const NewUserButton(),
     );
   }
 }
