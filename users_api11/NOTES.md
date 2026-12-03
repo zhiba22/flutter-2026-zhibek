@@ -114,3 +114,10 @@ no app can open the link, request() returns one of several statuses. I handle ea
 the app keeps working without the photo.
 launchUrl(Uri.parse('kbtu.edu.kz')) without a scheme returned false and opened nothing;
 with https:// the browser opened.
+
+# Praactice 13
+
+## Level 2: why the model must not say new
+In the old design UsersModel built its own repository inside (`final _repo = HttpUserRepository(ApiClient())`).
+The first line of the test I cannot write is the arrange step: there is nothing to pass in, so I have no way
+to give the model a repository that fails. The model reaches the real network by itself.
