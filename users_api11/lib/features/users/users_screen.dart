@@ -8,7 +8,12 @@ import 'new_user_screen.dart';
 import 'user_list.dart';
 import 'users_model.dart';
 import 'widgets/stale_banner.dart';
-import 'widgets/status_views.dart';
+
+import 'widgets/access_error.dart';
+import 'widgets/generic_error.dart';
+import 'widgets/loading_view.dart';
+import 'widgets/offline_view.dart';
+import 'widgets/server_error.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -35,7 +40,7 @@ class UsersScreen extends StatelessWidget {
             Expanded(child: UserList(shown)),
           ],
         ),
-        NoConnectionException() => Offline(onRetry: m.load),
+        NoConnectionException() => OfflineView(onRetry: m.load),
         NotFoundException() || UnauthorizedException() => const AccessError(),
         ServerException(:final status) => ServerError(status, onRetry: m.load),
         BadResponseException() => const GenericError(),
