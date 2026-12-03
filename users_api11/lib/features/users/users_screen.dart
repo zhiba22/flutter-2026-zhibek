@@ -7,7 +7,7 @@ import '../settings/settings_screen.dart';
 import 'new_user_screen.dart';
 import 'user_list.dart';
 import 'users_model.dart';
-import 'widgets/stale_banner.dart';
+import 'widgets/offline_banner.dart';
 
 import 'widgets/access_error.dart';
 import 'widgets/generic_error.dart';
@@ -36,7 +36,7 @@ class UsersScreen extends StatelessWidget {
       body = switch (m.error) {
         null => Column(
           children: [
-            if (m.fromCache) StaleBanner(onRetry: m.load),
+            if (m.fromCache) OfflineBanner(onRetry: m.load),
             Expanded(child: UserList(shown)),
           ],
         ),
