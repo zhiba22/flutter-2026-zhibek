@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:users_api11/features/users/user.dart';
 import 'package:users_api11/features/users/user_repository.dart';
 
-// A repository that parses JSON itself. The first user has "lat" as a number.
 class PlantedBugRepository implements UserRepository {
   static const json = r'''
 [

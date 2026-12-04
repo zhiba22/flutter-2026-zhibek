@@ -11,14 +11,12 @@ import 'package:users_api11/features/users/user_repository.dart';
 import 'package:users_api11/features/users/users_model.dart';
 import 'package:users_api11/features/users/users_screen.dart';
 
-// UsersScreen also reads SettingsModel (city filter); the prefs are never called.
 class _FakePrefs implements SharedPreferencesAsync {
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
 }
 
-// First load: no connection. Second load (Retry): stays loading, so the
-// spinner is visible and the test does not depend on the clock.
+// First load: no connection. Second load (Retry): stays loading
 class _FailThenWait implements UserRepository {
   final _second = Completer<UsersResult>();
   int _calls = 0;

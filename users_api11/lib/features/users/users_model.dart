@@ -6,8 +6,7 @@ import 'user_repository.dart';
 
 class UsersModel extends ChangeNotifier {
   UsersModel(this._repo);
-
-  final UserRepository _repo;
+  final UserRepository _repo; // final _repo = HttpUserRepository(ApiClient());
 
   List<User> items = const [];
   ApiException? error;

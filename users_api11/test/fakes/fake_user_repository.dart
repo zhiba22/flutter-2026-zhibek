@@ -49,7 +49,7 @@ class FakeUserRepository implements UserRepository {
     ),
   ];
 
-  // No timer when the delay is zero: tests must not wait for the clock.
+// test ne zhdet vremeni
   Future<void> _wait() async {
     if (delay > Duration.zero) await Future<void>.delayed(delay);
   }

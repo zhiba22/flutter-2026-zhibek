@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Layer rules. Prints nothing when everything is fine.
+
 cd "$(dirname "$0")/.." || exit 1
 status=0
 

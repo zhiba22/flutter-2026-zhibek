@@ -9,7 +9,7 @@ import 'package:users_api11/core/storage/secure_store.dart';
 import 'package:users_api11/features/users/user_repository.dart';
 import 'package:users_api11/features/users/users_cache.dart';
 
-// No token and no secure storage: a unit test never touches the platform.
+// No token and no secure storage
 class _NoTokenStore extends SecureStore {
   @override
   Future<String?> readToken() async => null;

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'about_screen.dart';
+
 import '../profile/profile_screen.dart';
 
 import 'package:flutter/material.dart';
@@ -62,6 +64,13 @@ class SettingsScreen extends StatelessWidget {
             title: const Text('Profile'),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
             ),
           ),
         ],

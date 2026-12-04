@@ -149,3 +149,12 @@ Why #0 was the right place to throw and the wrong place to fix: Geo.fromJson is 
 the bad data, so throwing there tells the truth. Fixing it there (accepting numbers or swallowing the
 error) would hide that the server broke its contract. The fix belongs at the boundary, in the repository,
 which turns the throw into BadResponseException, so the screen shows a message instead of crashing.
+
+
+# Practice 14
+
+## Level 1: identity and version
+`1.0.1+2` has two halves. `1.0.1` is the versionName: people read it (users, the store page), I change it when
+the app changes in a way that matters to them. `+2` is the versionCode / build number: the store reads it and
+refuses an upload whose number did not go up, so it changes on EVERY upload.
+Both come from pubspec.yaml (flutter.versionName / flutter.versionCode in Gradle), I never type them in the Gradle file.
