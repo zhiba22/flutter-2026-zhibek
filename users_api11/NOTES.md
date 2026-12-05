@@ -171,3 +171,10 @@ can be reset through Google and cannot sign what users actually receive.
 Two commands that scrub a file from git history (then the key is still burnt, so I would also make a new one):
 `git filter-repo --invert-paths --path android/key.properties`
 `git push --force --all`
+
+## Level 3: why the developer host cannot be fromEnvironment
+String.fromEnvironment is read at COMPILE time: the value is baked into the binary when I run the build, so it cannot
+change while the app is running, and a tester cannot pick a host on the phone. That is why the runtime switch lives in
+shared_preferences. It must never be visible in a release build: anyone could point the app to their own server and
+the app would send the user's token and data to it. It sits behind `if (kDebugMode)`, a compile-time constant, so in a
+release build that code is not even compiled in.
