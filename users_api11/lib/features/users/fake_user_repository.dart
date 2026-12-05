@@ -49,7 +49,7 @@ class FakeUserRepository implements UserRepository {
     ),
   ];
 
-// test ne zhdet vremeni
+  // test ne zhdet vremeni
   Future<void> _wait() async {
     if (delay > Duration.zero) await Future<void>.delayed(delay);
   }

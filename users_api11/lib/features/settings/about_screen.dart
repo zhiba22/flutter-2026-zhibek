@@ -17,8 +17,8 @@ class _AboutScreenState extends State<AboutScreen> {
   static const _mode = kReleaseMode
       ? 'release'
       : kProfileMode
-          ? 'profile'
-          : 'debug';
+      ? 'profile'
+      : 'debug';
 
   @override
   Widget build(BuildContext context) {

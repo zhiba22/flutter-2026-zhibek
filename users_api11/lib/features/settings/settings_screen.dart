@@ -21,10 +21,7 @@ class SettingsScreen extends StatelessWidget {
     final users = context.watch<UsersModel>().items;
     final auth = context.read<AuthModel>();
     final city = settings.city;
-    final cities = <String>{
-      ...users.map((u) => u.address.city),
-      ?city,
-    }.toList()
+    final cities = <String>{...users.map((u) => u.address.city), ?city}.toList()
       ..sort();
 
     return Scaffold(

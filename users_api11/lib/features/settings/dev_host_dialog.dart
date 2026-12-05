@@ -11,8 +11,9 @@ class DevHostDialog extends StatefulWidget {
 }
 
 class _DevHostDialogState extends State<DevHostDialog> {
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.initial);
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial,
+  );
 
   @override
   void dispose() {
@@ -27,7 +28,8 @@ class _DevHostDialogState extends State<DevHostDialog> {
       content: TextField(
         controller: _controller,
         decoration: const InputDecoration(
-          helperText: 'Empty = the host of the build. Restart the app to apply.',
+          helperText:
+              'Empty = the host of the build. Restart the app to apply.',
         ),
       ),
       actions: [

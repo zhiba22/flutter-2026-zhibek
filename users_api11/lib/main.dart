@@ -40,16 +40,10 @@ Future<void> main() async {
       providers: [
         Provider<SecureStore>.value(value: store),
         ChangeNotifierProvider(
-          create: (_) => SettingsModel(
-            prefs,
-            dark: dark,
-            city: city,
-            devHost: devHost,
-          ),
+          create: (_) =>
+              SettingsModel(prefs, dark: dark, city: city, devHost: devHost),
         ),
-        ChangeNotifierProvider(
-          create: (_) => AuthModel(store, token: token),
-        ),
+        ChangeNotifierProvider(create: (_) => AuthModel(store, token: token)),
         ChangeNotifierProvider(
           create: (_) {
             final model = UsersModel(repo);

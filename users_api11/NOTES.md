@@ -178,3 +178,10 @@ change while the app is running, and a tester cannot pick a host on the phone. T
 shared_preferences. It must never be visible in a release build: anyone could point the app to their own server and
 the app would send the user's token and data to it. It sits behind `if (kDebugMode)`, a compile-time constant, so in a
 release build that code is not even compiled in.
+
+## Level 5: sizes and symbols
+Release arm64 APK: <MB> MB. Debug APK: <MB> MB (debug carries the debugger and no tree shaking).
+A crash log from an obfuscated build, WITHOUT the symbols, has no readable names: frames look like
+`#00 abs 000000752c8a4b10 virt 00000000009d0b10 _kDartIsolateSnapshotInstructions+0x...` and class names are scrambled.
+With the symbols archived next to the APK I turn it back into names:
+`flutter symbolize -i crash.txt -d releases/1.0.1+2/symbols/app.android-arm64.symbols`
