@@ -22,11 +22,11 @@
 - [+] Installed from the file on a real phone over mobile data, offline and denied-permission paths checked (screenshot_about_release.png)
 
 ## Quality
-flutter analyze: 
+- `flutter analyze: `
 Analyzing users_api11...                                                
 No issues found! (ran in 79.5s)
 
-dart format .: 
+- `dart format .:` 
 Formatted lib\core\env.dart
 Formatted lib\features\settings\about_screen.dart
 Formatted lib\features\settings\dev_host_dialog.dart
@@ -37,7 +37,7 @@ Formatted lib\main.dart
 Formatted test\fakes\fake_user_repository.dart
 Formatted 40 files (8 changed) in 1.27 seconds.
 
-flutter test: 
+- `flutter test: `
 00:19 +8: All tests passed!
 
-tool/check_layers.sh: (no output)
+- `tool/check_layers.sh:` (no output)
