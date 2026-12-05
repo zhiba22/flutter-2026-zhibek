@@ -1,5 +1,7 @@
 # Notes
 
+# Practice 11
+
 ## Level 1: what the server really sends
 
 GET /users: status 200, Content-Type: application/json; charset=utf-8,
@@ -158,3 +160,14 @@ which turns the throw into BadResponseException, so the screen shows a message i
 the app changes in a way that matters to them. `+2` is the versionCode / build number: the store reads it and
 refuses an upload whose number did not go up, so it changes on EVERY upload.
 Both come from pubspec.yaml (flutter.versionName / flutter.versionCode in Gradle), I never type them in the Gradle file.
+
+## Level 2: the key
+Where the key lives: C:\Users\zibek\upload-keystore.jks (outside the repository). Backup copy: "D:\upload-keystore.jks".
+`keytool -printcert` of my release APK shows: Owner: `V2 Signer: certificate DN: CN=Zhibek Serikzhan, O=Student, C=KZ`.
+If I had committed the key and applicationId, a classmate could build an app with my applicationId, sign it with my
+key, and Android would accept it as an update of my app, so he could publish a look-alike update in my name.
+Play App Signing changes that: Google keeps the real app-signing key and I only hold an UPLOAD key, so a leaked upload key
+can be reset through Google and cannot sign what users actually receive.
+Two commands that scrub a file from git history (then the key is still burnt, so I would also make a new one):
+`git filter-repo --invert-paths --path android/key.properties`
+`git push --force --all`
